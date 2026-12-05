@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NextAI bilan bog'laning — hamkorlik, xizmat va loyihalar bo'yicha murojaat.">
+    <title>Bog'lanish - NextAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="orb orb-1" style="left:50%;opacity:.4;"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Navigation -->
+    <nav id="main-nav">
+        <a href="index.html" class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-brain"></i></div>
+            NextAI
+        </a>
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Bosh sahifa</a></li>
+            <li><a href="about.html">Biz Haqimizda</a></li>
+            <li><a href="services.html">Xizmatlar</a></li>
+            <li><a href="contact.html" class="active">Bog'lanish</a></li>
+            <li><a href="chat.html"><i class="fa-solid fa-sparkles" style="color:var(--primary);margin-right:4px;"></i>AI Chat</a></li>
+            
+            <!-- Mobile Only Auth Buttons -->
+            <li class="mobile-auth" style="display:none; margin-top: 1rem; flex-direction: column; gap: 0.75rem; width: 100%; padding: 0 1.25rem;">
+                <button class="btn btn-ghost btn-login" style="width: 100%; justify-content: center;">Kirish</button>
+                <button class="btn btn-primary btn-signup" style="width: 100%; justify-content: center;">Ro'yxatdan o'tish</button>
+            </li>
+
+            <!-- Mobile Only Theme Toggle -->
+            <li class="mobile-toggle">
+                <span>Mavzu:</span>
+                <button class="theme-toggle" title="Temani o'zgartirish">
+                    <div class="toggle-icons">
+                        <i class="fa-solid fa-moon icon-moon"></i>
+                        <i class="fa-solid fa-sun icon-sun"></i>
+                    </div>
+                </button>
+            </li>
+        </ul>
+        <div class="nav-right">
+            <button class="theme-toggle" title="Temani o'zgartirish">
+                <div class="toggle-icons">
+                    <i class="fa-solid fa-moon icon-moon"></i>
+                    <i class="fa-solid fa-sun icon-sun"></i>
+                </div>
+            </button>
+            <div class="auth-buttons" style="display:flex;gap:0.5rem;">
+                <button class="btn btn-ghost btn-login">Kirish</button>
+                <button class="btn btn-primary btn-signup">Ro'yxatdan o'tish</button>
+                <button class="btn btn-primary btn-logout" style="display:none;">Chiqish</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header container">
+        <div class="hero-badge" style="margin:0 auto 1.5rem;display:inline-flex;">
+            <i class="fa-solid fa-envelope"></i> Aloqa
+        </div>
+        <h1>Biz bilan <span class="text-gradient">Bog'laning</span></h1>
+        <p>Hamkorlik, xizmat ko'rsatish va loyihalar bo'yicha murojaat qiling</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="contact-grid">
+            <!-- Contact Info -->
+            <div class="contact-info-col reveal reveal-left">
+                <div class="info-card glass glow-card reveal-delay-1">
+                    <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div>
+                        <h3>Manzil</h3>
+                        <p>O'zbekiston, Toshkent, Sergeli, PDP Junior</p>
+                    </div>
+                </div>
+                <div class="info-card glass glow-card reveal-delay-2">
+                    <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <div>
+                        <h3>Email</h3>
+                        <p>asadbekeekinovg777@gmail.com</p>
+                    </div>
+                </div>
+                <div class="info-card glass glow-card reveal-delay-3">
+                    <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div>
+                        <h3>Telefon</h3>
+                        <p>+998 94 249 72 77</p>
+                    </div>
+                </div>
+
+                <div style="padding:0 0.25rem;">
+                    <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.85rem;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;">Ijtimoiy Tarmoqlar</p>
+                    <div class="social-links">
+                        <a href="#" class="social-btn glass"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" class="social-btn glass"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-btn glass"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="social-btn glass"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <form id="contact-form" class="contact-form glass glow-card reveal reveal-right reveal-delay-2" onsubmit="event.preventDefault(); const btn = this.querySelector('.submit-btn'); btn.innerHTML='<i class=\'fa-solid fa-check\'></i> Yuborildi!'; setTimeout(()=>{this.reset();btn.innerHTML='Yuborish <i class=\'fa-solid fa-paper-plane\'></i>';},2000);">
+                <h2>Xabar Jo'natish</h2>
+
+                <div class="form-group">
+                    <label for="full-name">To'liq ismingiz</label>
+                    <input type="text" id="full-name" class="form-control" placeholder="Ism Familiya" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Elektron pochta</label>
+                    <input type="email" id="email" class="form-control" placeholder="example@mail.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Mavzu</label>
+                    <input type="text" id="subject" class="form-control" placeholder="Xabar mavzusi">
+                </div>
+                <div class="form-group">
+                    <label for="message">Xabaringiz</label>
+                    <textarea id="message" class="form-control" placeholder="Qanday yordam bera olamiz?" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary submit-btn" style="width:max-content;padding:1rem;font-size:1rem;">
+                    Yuborish <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h2 class="text-gradient">NextAI Veb Platformasi</h2>
+            <p>&copy; 2026 Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

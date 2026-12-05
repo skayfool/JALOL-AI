@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NextAI haqida — kompaniyamizning tarixi, missiyasi va sun'iy intellekt texnologiyalari.">
+    <title>Biz Haqimizda - NextAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="orb orb-1" style="right:-150px;left:auto;"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Navigation -->
+    <nav id="main-nav">
+        <a href="index.html" class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-brain"></i></div>
+            NextAI
+        </a>
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Bosh sahifa</a></li>
+            <li><a href="about.html" class="active">Biz Haqimizda</a></li>
+            <li><a href="services.html">Xizmatlar</a></li>
+            <li><a href="contact.html">Bog'lanish</a></li>
+            <li><a href="chat.html"><i class="fa-solid fa-sparkles" style="color:var(--primary);margin-right:4px;"></i>AI Chat</a></li>
+            
+            <!-- Mobile Only Auth Buttons -->
+            <li class="mobile-auth" style="display:none; margin-top: 1rem; flex-direction: column; gap: 0.75rem; width: 100%; padding: 0 1.25rem;">
+                <button class="btn btn-ghost btn-login" style="width: 100%; justify-content: center;">Kirish</button>
+                <button class="btn btn-primary btn-signup" style="width: 100%; justify-content: center;">Ro'yxatdan o'tish</button>
+            </li>
+
+            <!-- Mobile Only Theme Toggle -->
+            <li class="mobile-toggle">
+                <span>Mavzu:</span>
+                <button class="theme-toggle" title="Temani o'zgartirish">
+                    <div class="toggle-icons">
+                        <i class="fa-solid fa-moon icon-moon"></i>
+                        <i class="fa-solid fa-sun icon-sun"></i>
+                    </div>
+                </button>
+            </li>
+        </ul>
+        <div class="nav-right">
+            <button class="theme-toggle" title="Temani o'zgartirish">
+                <div class="toggle-icons">
+                    <i class="fa-solid fa-moon icon-moon"></i>
+                    <i class="fa-solid fa-sun icon-sun"></i>
+                </div>
+            </button>
+            <div class="auth-buttons" style="display:flex;gap:0.5rem;">
+                <button class="btn btn-ghost btn-login">Kirish</button>
+                <button class="btn btn-primary btn-signup">Ro'yxatdan o'tish</button>
+                <button class="btn btn-primary btn-logout" style="display:none;">Chiqish</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header container">
+        <div class="hero-badge" style="margin:0 auto 1.5rem;display:inline-flex;">
+            <i class="fa-solid fa-building"></i> Kompaniya
+        </div>
+        <h1>Biz <span class="text-gradient">Haqimizda</span></h1>
+        <p>Kompaniyaning yaratilishi, tarixi va sun'iy intellekt kelajagi</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Stats -->
+        <div class="team-stats">
+            <div class="stat-card glass tilt-card glow-card reveal reveal-delay-1">
+                <div class="num" data-target="500" data-suffix="+">500+</div>
+                <p>Muvaffaqiyatli loyihalar</p>
+            </div>
+            <div class="stat-card glass tilt-card glow-card reveal reveal-delay-2">
+                <div class="num" data-target="50" data-suffix="+">50+</div>
+                <p>Professional mutaxassislar</p>
+            </div>
+            <div class="stat-card glass tilt-card glow-card reveal reveal-delay-3">
+                <div class="num" data-target="3" data-suffix="">3</div>
+                <p>Yil tajriba</p>
+            </div>
+        </div>
+
+        <!-- About Grid -->
+        <div class="about-grid glass glow-card">
+            <div class="about-text reveal reveal-left">
+                <h2>Sun'iy intellekt <span class="text-gradient-animate">innovatsiyalari</span> markazi</h2>
+                <p>NextAI — bu zamonaviy bizneslar uchun avtomatlashtirilgan veb yechimlar yaratib beruvchi ilg'or platformadir. Biz bilan istalgan murakkablikdagi saytlarni shunchaki suhbat orqali yarata olasiz.</p>
+                <p>Maqsadimiz innovatsiyalar vositasida g'oyalaringizni virtual maydonga oson ko'chirish va biznesingiz raqamli o'sishini tezlashtirish.</p>
+
+                <ul class="feature-list">
+                    <li class="reveal reveal-delay-1">
+                        <div class="feat-icon"><i class="fa-solid fa-bolt"></i></div>
+                        Tezkorlik va yuqori unumdorlik
+                    </li>
+                    <li class="reveal reveal-delay-2">
+                        <div class="feat-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                        100% Moslashuvchan dizayn (Responsive)
+                    </li>
+                    <li class="reveal reveal-delay-3">
+                        <div class="feat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        Xavfsizlik va zamonaviy kodlash uslubi
+                    </li>
+                    <li class="reveal reveal-delay-4">
+                        <div class="feat-icon"><i class="fa-solid fa-brain"></i></div>
+                        GPT-4o asosidagi AI yordamchi
+                    </li>
+                </ul>
+            </div>
+            <div class="reveal reveal-right reveal-delay-2">
+                <div class="about-visual">
+                    <i class="fa-solid fa-brain" style="position:relative;z-index:1;"></i>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h2 class="text-gradient">NextAI Veb Platformasi</h2>
+            <p>&copy; 2026 Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NextAI — Sun'iy intellekt yordamida zamonaviy veb saytlarni soniyalar ichida yarating.">
+    <title>NextAI - AI Web Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Hide all scrollbars on index page */
+        html, body {
+            overflow-x: hidden;
+            scrollbar-width: none !important;
+        }
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Navigation -->
+    <nav id="main-nav">
+        <a href="index.html" class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-brain"></i></div>
+            NextAI
+        </a>
+
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html" class="active">Bosh sahifa</a></li>
+            <li><a href="about.html">Biz Haqimizda</a></li>
+            <li><a href="services.html">Xizmatlar</a></li>
+            <li><a href="contact.html">Bog'lanish</a></li>
+            <li><a href="chat.html"><i class="fa-solid fa-sparkles" style="color:var(--primary);margin-right:4px;"></i>AI Chat</a></li>
+            
+            <!-- Mobile Only Auth Buttons -->
+            <li class="mobile-auth" style="display:none; margin-top: 1rem; flex-direction: column; gap: 0.75rem; width: 100%; padding: 0 1.25rem;">
+                <button class="btn btn-ghost btn-login" style="width: 100%; justify-content: center;">Kirish</button>
+                <button class="btn btn-primary btn-signup" style="width: 100%; justify-content: center;">Ro'yxatdan o'tish</button>
+            </li>
+
+            <!-- Mobile Only Theme Toggle -->
+            <li class="mobile-toggle">
+                <span>Mavzu:</span>
+                <button class="theme-toggle" title="Temani o'zgartirish">
+                    <div class="toggle-icons">
+                        <i class="fa-solid fa-moon icon-moon"></i>
+                        <i class="fa-solid fa-sun icon-sun"></i>
+                    </div>
+                </button>
+            </li>
+        </ul>
+
+        <div class="nav-right">
+            <!-- Theme Toggle -->
+            <button class="theme-toggle" id="theme-toggle" title="Temani o'zgartirish">
+                <div class="toggle-icons">
+                    <i class="fa-solid fa-moon icon-moon"></i>
+                    <i class="fa-solid fa-sun icon-sun"></i>
+                </div>
+            </button>
+            <div class="auth-buttons" style="display:flex;gap:0.5rem;">
+                <button class="btn btn-ghost btn-login">Kirish</button>
+                <button class="btn btn-primary btn-signup">Ro'yxatdan o'tish</button>
+                <button class="btn btn-primary btn-logout" style="display:none;">Chiqish</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <main class="hero">
+        <div class="container hero-content">
+            <!-- Left: Text -->
+            <div class="hero-text reveal">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-bolt"></i> AI-Powered Web Builder
+                </div>
+                <h1>Kelajak saytlarini <span class="text-gradient-animate">AI yordamida</span> yarating</h1>
+                <p>Menga shunchaki "sayt yarat" deb yozing, men siz uchun to'liq ishlaydigan, 100% responsiv va zamonaviy veb-saytni soniyalar ichida shakllantirib beraman.</p>
+                <div class="hero-cta">
+                    <a href="chat.html" class="btn btn-primary">
+                        <i class="fa-solid fa-rocket"></i> AI Chatni boshlash
+                    </a>
+                    <a href="services.html" class="btn btn-ghost">
+                        Xizmatlarni ko'rish <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <strong class="num" data-target="500" data-suffix="+">500+</strong>
+                        <span>Muvaffaqiyatli loyihalar</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong class="num" data-target="2.4" data-suffix="s">2.4s</strong>
+                        <span>O'rtacha yaratish vaqti</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong class="num" data-target="99" data-suffix="%">99%</strong>
+                        <span>Mijozlar mamnuniyati</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Chat Mockup -->
+            <div class="chat-mockup glass tilt-card glow-card reveal reveal-right reveal-delay-2">
+                <div class="mockup-header">
+                    <div class="mockup-avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div>
+                        <h4>NextAI Assistant</h4>
+                        <p class="status"><span class="online-dot"></span> Online</p>
+                    </div>
+                </div>
+                <div class="user-msg">"AI sayt yarat, 4 ta sahifalik, to'liq responsive."</div>
+                <div class="ai-msg">
+                    <div class="ai-msg-avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div class="ai-msg-text" id="ai-chat-output"><!-- typed by JS --></div>
+                </div>
+                <div class="mockup-input">
+                    <input type="text" placeholder="Buyruq yozing..." disabled>
+                    <button><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- =============================================
+         FEATURES SECTION
+    ============================================= -->
+    <section class="lp-section" id="features">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="hero-badge" style="margin:0 auto 1.25rem;display:inline-flex;">
+                    <i class="fa-solid fa-star"></i> Imkoniyatlar
+                </div>
+                <h2>Nima uchun <span class="text-gradient-animate">NextAI</span>?</h2>
+                <p>Raqobatchilardan ustunlik qilish uchun zarur barcha vositalar bir joyda</p>
+            </div>
+
+            <div class="feat-grid">
+                <div class="feat-card glass glow-card tilt-card reveal reveal-delay-1">
+                    <div class="feat-card-icon" style="background:linear-gradient(135deg,rgba(139,92,246,0.15),rgba(139,92,246,0.05));">
+                        <i class="fa-solid fa-bolt" style="color:#a78bfa;"></i>
+                    </div>
+                    <h3>Tezkor Yaratish</h3>
+                    <p>Saytingiz o'rtacha 2.4 soniyada tayyor bo'ladi. Hech qanday kutish yo'q.</p>
+                    <div class="feat-tag">2.4s average</div>
+                </div>
+                <div class="feat-card glass glow-card tilt-card reveal reveal-delay-2">
+                    <div class="feat-card-icon" style="background:linear-gradient(135deg,rgba(217,70,239,0.15),rgba(217,70,239,0.05));">
+                        <i class="fa-solid fa-brain" style="color:#e879f9;"></i>
+                    </div>
+                    <h3>GPT-4o Asosida</h3>
+                    <p>Eng zamonaviy sun'iy intellekt modeli yordamida kod va dizayn generatsiya qilinadi.</p>
+                    <div class="feat-tag">AI Powered</div>
+                </div>
+                <div class="feat-card glass glow-card tilt-card reveal reveal-delay-3">
+                    <div class="feat-card-icon" style="background:linear-gradient(135deg,rgba(6,182,212,0.15),rgba(6,182,212,0.05));">
+                        <i class="fa-solid fa-mobile-screen" style="color:#22d3ee;"></i>
+                    </div>
+                    <h3>100% Responsiv</h3>
+                    <p>Barcha qurilmalarda — mobil, planshet va kompyuterlarda mukammal ko'rinadi.</p>
+                    <div class="feat-tag">Mobile First</div>
+                </div>
+                <div class="feat-card glass glow-card tilt-card reveal reveal-delay-1">
+                    <div class="feat-card-icon" style="background:linear-gradient(135deg,rgba(34,197,94,0.15),rgba(34,197,94,0.05));">
+                        <i class="fa-solid fa-chart-line" style="color:#4ade80;"></i>
+                    </div>
+                    <h3>SEO Optimallashgan</h3>
+                    <p>Har bir sahifa Google talablariga mos tuzilmaga ega. TOP da chiqish osonlashadi.</p>
+                    <div class="feat-tag">Google Ready</div>
+                </div>
+                <div class="feat-card glass glow-card tilt-card reveal reveal-delay-2">
+                    <div class="feat-card-icon" style="background:linear-gradient(135deg,rgba(251,191,36,0.15),rgba(251,191,36,0.05));">
+                        <i class="fa-solid fa-shield-halved" style="color:#fbbf24;"></i>
+                    </div>
+                    <h3>Xavfsiz Kod</h3>
+                    <p>Barcha generatsiya qilingan kod xavfsizlik standartlariga muvofiq yoziladi.</p>
+                    <div class="feat-tag">Secure</div>
+                </div>
+                <div class="feat-card glass glow-card tilt-card reveal reveal-delay-3">
+                    <div class="feat-card-icon" style="background:linear-gradient(135deg,rgba(244,63,94,0.15),rgba(244,63,94,0.05));">
+                        <i class="fa-solid fa-headset" style="color:#fb7185;"></i>
+                    </div>
+                    <h3>24/7 Qo'llab-quvvatlash</h3>
+                    <p>Istalgan vaqt AI yordamchi bilan muloqot qiling va muammolaringizni hal eting.</p>
+                    <div class="feat-tag">Always On</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================================
+         HOW IT WORKS
+    ============================================= -->
+    <section class="lp-section lp-section-alt" id="how-it-works">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="hero-badge" style="margin:0 auto 1.25rem;display:inline-flex;">
+                    <i class="fa-solid fa-list-check"></i> Jarayon
+                </div>
+                <h2>Qanday <span class="text-gradient-animate">ishlaydi?</span></h2>
+                <p>3 ta oddiy qadam bilan professional sayt tayyor</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-item reveal reveal-left reveal-delay-1">
+                    <div class="step-number">01</div>
+                    <div class="step-icon glass">
+                        <i class="fa-solid fa-comment-dots"></i>
+                    </div>
+                    <div class="step-content">
+                        <h3>Tavsif Bering</h3>
+                        <p>AI chatga saytingiz haqida yozing — qanday sayt, nechta sahifa, qanday ranglar. O'zbek tilida ham yozishingiz mumkin.</p>
+                    </div>
+                    <div class="step-connector"></div>
+                </div>
+
+                <div class="step-item reveal reveal-delay-2">
+                    <div class="step-number">02</div>
+                    <div class="step-icon glass">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div class="step-content">
+                        <h3>AI Ishlaydi</h3>
+                        <p>GPT-4o asosidagi modelimiz HTML, CSS va JavaScript kodlarini avtomatik yaratadi va optimallaydi.</p>
+                    </div>
+                    <div class="step-connector"></div>
+                </div>
+
+                <div class="step-item reveal reveal-right reveal-delay-3">
+                    <div class="step-number">03</div>
+                    <div class="step-icon glass">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <div class="step-content">
+                        <h3>Yuklab Oling</h3>
+                        <p>Tayyor saytingizni bir tugma bilan yuklab oling va hosting'ga joylashtiring. Hech qanday texnik bilim shart emas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="steps-cta reveal">
+                <a href="chat.html" class="btn btn-primary" style="padding:1rem 2.5rem;font-size:1.05rem;">
+                    <i class="fa-solid fa-play"></i> Hoziroq boshlash — Bepul
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================================
+         TECH LOGOS / TRUSTED BY
+    ============================================= -->
+    <section class="lp-section trusted-section">
+        <div class="container">
+            <p class="trusted-label reveal">Biz qo'llaydigan texnologiyalar</p>
+            <div class="trusted-logos reveal reveal-delay-1">
+                <div class="tech-logo glass"><i class="fa-brands fa-html5" style="color:#e34c26;font-size:1.6rem;"></i><span>HTML5</span></div>
+                <div class="tech-logo glass"><i class="fa-brands fa-css3-alt" style="color:#264de4;font-size:1.6rem;"></i><span>CSS3</span></div>
+                <div class="tech-logo glass"><i class="fa-brands fa-js" style="color:#f7df1e;font-size:1.6rem;"></i><span>JavaScript</span></div>
+                <div class="tech-logo glass"><i class="fa-brands fa-react" style="color:#61dafb;font-size:1.6rem;"></i><span>React</span></div>
+                <div class="tech-logo glass"><i class="fa-brands fa-node-js" style="color:#68a063;font-size:1.6rem;"></i><span>Node.js</span></div>
+                <div class="tech-logo glass"><i class="fa-brands fa-github" style="color:var(--text-main);font-size:1.6rem;"></i><span>GitHub</span></div>
+                <div class="tech-logo glass"><i class="fa-solid fa-database" style="color:#336791;font-size:1.5rem;"></i><span>MongoDB</span></div>
+                <div class="tech-logo glass"><i class="fa-solid fa-robot" style="background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.5rem;"></i><span>OpenAI</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================================
+         TESTIMONIALS
+    ============================================= -->
+    <section class="lp-section" id="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="hero-badge" style="margin:0 auto 1.25rem;display:inline-flex;">
+                    <i class="fa-solid fa-heart"></i> Mijozlar
+                </div>
+                <h2>Ular nima <span class="text-gradient-animate">deyishdi?</span></h2>
+                <p>500+ muvaffaqiyatli loyiha egalari fikrlari</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card glass glow-card reveal reveal-delay-1">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"NexAI bizning kompaniya uchun 5 sahifalik saytni 3 daqiqada yaratib berdi. Hech qachon bunday tez va sifatli ishni ko'rmagan edim!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background:linear-gradient(135deg,#8b5cf6,#d946ef);">A</div>
+                        <div>
+                            <strong>Alisher Nazarov</strong>
+                            <span>Restaurant Owner, Toshkent</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-badge">Tasdiqlangan mijoz</div>
+                </div>
+
+                <div class="testimonial-card glass glow-card reveal reveal-delay-2">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Freelancer sifatida NexAI menga ko'p vaqt tejaydi. Mijozlarimga prototiplarni daqiqalar ichida ko'rsata olaman. Bu ajoyib vosita!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background:linear-gradient(135deg,#06b6d4,#8b5cf6);">M</div>
+                        <div>
+                            <strong>Mohira Yusupova</strong>
+                            <span>Frontend Developer, Samarqand</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-badge">Tasdiqlangan mijoz</div>
+                </div>
+
+                <div class="testimonial-card glass glow-card reveal reveal-delay-3">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="testimonial-text">"Online do'konim uchun landing page kerak edi. NexAIga yozdim, 2 daqiqada tayyor bo'ldi. Endi sotuvlarim 40% oshdi!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">J</div>
+                        <div>
+                            <strong>Jahongir Toshmatov</strong>
+                            <span>E-commerce Owner, Andijon</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-badge">Tasdiqlangan mijoz</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================================
+         PRICING CTA / BANNER
+    ============================================= -->
+    <section class="lp-section cta-section">
+        <div class="container">
+            <div class="cta-card glass glow-card reveal">
+                <div class="cta-orb cta-orb-1"></div>
+                <div class="cta-orb cta-orb-2"></div>
+                <div class="cta-inner">
+                    <div class="hero-badge" style="margin:0 auto 1.5rem;display:inline-flex;">
+                        <i class="fa-solid fa-gift"></i> Bepul boshlang
+                    </div>
+                    <h2>Bugun <span class="text-gradient-animate">kelajakka</span> qadam qo'ying</h2>
+                    <p>Ro'yxatdan o'ting va birinchi saytingizni <strong>bepul</strong> yarating. Kredit karta talab qilinmaydi.</p>
+                    <div class="cta-buttons">
+                        <a href="chat.html" class="btn btn-primary" style="padding:1rem 2.5rem;font-size:1.05rem;">
+                            <i class="fa-solid fa-rocket"></i> Bepul Boshlash
+                        </a>
+                        <a href="about.html" class="btn btn-ghost" style="padding:1rem 2rem;">
+                            Ko'proq bilish <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="cta-features">
+                        <span><i class="fa-solid fa-check" style="color:#22c55e;"></i> Kredit karta yo'q</span>
+                        <span><i class="fa-solid fa-check" style="color:#22c55e;"></i> Darhol boshlash</span>
+                        <span><i class="fa-solid fa-check" style="color:#22c55e;"></i> Har vaqt bekor qilish</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col-about">
+                <a href="index.html" class="logo footer-logo">
+                    <div class="logo-icon"><i class="fa-solid fa-brain"></i></div>
+                    NextAI
+                </a>
+                <p class="footer-desc">Sun'iy intellekt yordamida kelajak veb-saytlarini soniyalar ichida yarating.</p>
+                <div class="social-links footer-socials">
+                    <a href="#" class="social-btn glass"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#" class="social-btn glass"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-btn glass"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-col-links">
+                <h4 class="footer-title">Sahifalar</h4>
+                <ul class="footer-menu">
+                    <li><a href="index.html">Bosh sahifa</a></li>
+                    <li><a href="about.html">Biz Haqimizda</a></li>
+                    <li><a href="services.html">Xizmatlar</a></li>
+                    <li><a href="contact.html">Bog'lanish</a></li>
+                    <li><a href="chat.html"><i class="fa-solid fa-sparkles" style="color:var(--primary);margin-right:4px;"></i>AI Chat</a></li>
+                </ul>
+            </div>
+            <div class="footer-col-contact">
+                <h4 class="footer-title">Bog'lanish</h4>
+                <ul class="footer-contact-list">
+                    <li><i class="fa-solid fa-envelope"></i> info@nextai.uz</li>
+                    <li><i class="fa-solid fa-phone"></i> +998 90 123 45 67</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Toshkent, O'zbekiston</li>
+                </ul>
+                <a href="chat.html" class="btn btn-primary footer-cta-btn">
+                    <i class="fa-solid fa-rocket"></i> Bepul boshlash
+                </a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© 2026 NextAI. Barcha huquqlar himoyalangan.</p>
+            <p>Yaratilgan <span class="text-gradient-animate" style="font-weight:700;">AI</span> yordamida 🚀</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

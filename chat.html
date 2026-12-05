@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NextAI AI Chat — sun'iy intellekt bilan suhbatlashing va saytingizni yarating.">
+    <title>AI Chat - NextAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* ============================================
+           CHAT PAGE — FULL LAYOUT
+        ============================================ */
+        html, body { height: 100%; overflow: hidden; }
+
+        .chat-app {
+            display: flex;
+            height: 100vh;
+            height: 100dvh;
+            padding-top: var(--nav-height);
+        }
+
+        /* ============================================
+           SIDEBAR
+        ============================================ */
+        .chat-sidebar {
+            width: 260px;
+            min-width: 260px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: width 0.3s ease, min-width 0.3s ease, opacity 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .chat-sidebar.collapsed {
+            width: 0;
+            min-width: 0;
+            opacity: 0;
+            border-right: none;
+        }
+
+        .sidebar-header {
+            padding: 1rem 1rem 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-light);
+            flex-shrink: 0;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .sidebar-logo .logo-icon {
+            width: 28px;
+            height: 28px;
+            font-size: 0.75rem;
+        }
+
+        .sidebar-toggle-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .sidebar-toggle-btn:hover {
+            background: var(--border-light);
+            color: var(--text-main);
+        }
+
+        /* New Chat Button */
+        .new-chat-btn {
+            margin: 0.875rem 0.75rem 0.5rem;
+            padding: 0.7rem 1rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .new-chat-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(139,92,246,0.4);
+        }
+
+        /* Search */
+        .sidebar-search {
+            margin: 0 0.75rem 0.75rem;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .sidebar-search i {
+            position: absolute;
+            left: 0.875rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-subtle);
+            font-size: 0.82rem;
+            pointer-events: none;
+        }
+
+        .sidebar-search input {
+            width: 100%;
+            padding: 0.65rem 0.875rem 0.65rem 2.25rem;
+            background: var(--bg-color);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 0.85rem;
+            font-family: inherit;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .sidebar-search input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(139,92,246,0.1);
+        }
+
+        .sidebar-search input::placeholder { color: var(--text-subtle); }
+
+        /* History List */
+        .sidebar-history {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 0.5rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-light) transparent;
+        }
+
+        .sidebar-history::-webkit-scrollbar { width: 4px; }
+        .sidebar-history::-webkit-scrollbar-thumb {
+            background: var(--border-light);
+            border-radius: 2px;
+        }
+
+        .history-section-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-subtle);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 0.75rem 0.5rem 0.35rem;
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.65rem 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            group: true;
+        }
+
+        .history-item:hover {
+            background: var(--border-light);
+        }
+
+        .history-item.active {
+            background: rgba(139,92,246,0.12);
+            border: 1px solid rgba(139,92,246,0.2);
+        }
+
+        .history-item .hist-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .history-item.active .hist-icon {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .hist-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hist-title {
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .hist-time {
+            font-size: 0.72rem;
+            color: var(--text-subtle);
+            margin-top: 1px;
+        }
+
+        .hist-delete {
+            opacity: 0;
+            background: transparent;
+            border: none;
+            color: var(--text-subtle);
+            cursor: pointer;
+            padding: 0.2rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .history-item:hover .hist-delete {
+            opacity: 1;
+        }
+
+        .hist-delete:hover {
+            color: #f87171;
+            background: rgba(248,113,113,0.1);
+        }
+
+        /* Sidebar Footer */
+        .sidebar-footer {
+            padding: 0.75rem;
+            border-top: 1px solid var(--border-light);
+            flex-shrink: 0;
+        }
+
+        .sidebar-user {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 0.75rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .sidebar-user:hover { background: var(--border-light); }
+
+        .sidebar-user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .sidebar-user-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .sidebar-user-info p:first-child {
+            font-size: 0.86rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sidebar-user-info p:last-child {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           MAIN CHAT AREA
+        ============================================ */
+        .chat-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            min-width: 0;
+            background: var(--bg-color);
+        }
+
+        /* Chat Topbar */
+        .chat-topbar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.85rem 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+            background: var(--surface);
+            flex-shrink: 0;
+        }
+
+        .topbar-toggle {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .topbar-toggle:hover {
+            background: var(--border-light);
+            color: var(--text-main);
+        }
+
+        .chat-topbar-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex: 1;
+        }
+
+        .chat-topbar-info .ai-avatar-small {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.85rem;
+        }
+
+        .chat-topbar-info h3 { font-size: 0.98rem; font-weight: 700; }
+        .chat-topbar-info p  { font-size: 0.78rem; color: var(--text-muted); }
+
+        .topbar-actions {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .topbar-btn {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.45rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .topbar-btn:hover {
+            background: var(--border-light);
+            color: var(--text-main);
+            border-color: var(--border-mid);
+        }
+
+        /* Messages */
+        .chat-history {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-mid) transparent;
+        }
+
+        .chat-history::-webkit-scrollbar { width: 6px; }
+        .chat-history::-webkit-scrollbar-thumb {
+            background: var(--border-mid);
+            border-radius: 3px;
+        }
+
+        /* Welcome State */
+        .chat-welcome {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            gap: 1.5rem;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        .welcome-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 8px 30px rgba(139,92,246,0.4);
+            animation: floatY 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatY {
+            from { transform: translateY(0); }
+            to   { transform: translateY(-10px); }
+        }
+
+        .chat-welcome h2 { font-size: 1.6rem; font-weight: 700; }
+        .chat-welcome p  { color: var(--text-muted); max-width: 400px; font-size: 0.95rem; }
+
+        .welcome-suggestions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            max-width: 520px;
+            width: 100%;
+        }
+
+        .suggest-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1rem;
+            cursor: pointer;
+            text-align: left;
+            transition: var(--transition);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+        }
+
+        .suggest-card:hover {
+            border-color: var(--primary);
+            background: rgba(139,92,246,0.06);
+            transform: translateY(-2px);
+        }
+
+        .suggest-card i {
+            color: var(--primary-light);
+            font-size: 1rem;
+            margin-top: 0.1rem;
+            flex-shrink: 0;
+        }
+
+        .suggest-card span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        /* Messages */
+        .message {
+            display: flex;
+            gap: 0.85rem;
+            max-width: 80%;
+            animation: msgIn 0.3s ease;
+        }
+
+        @keyframes msgIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .avatar.ai   { background: var(--gradient); color: white; }
+        .avatar.user { background: var(--border-light); color: var(--text-main); }
+
+        .bubble {
+            padding: 0.875rem 1.15rem;
+            border-radius: 16px;
+            line-height: 1.6;
+            font-size: 0.93rem;
+        }
+
+        .message.ai   .bubble {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 4px 16px 16px 16px;
+        }
+
+        .message.user .bubble {
+            background: rgba(139,92,246,0.16);
+            border: 1px solid rgba(139,92,246,0.22);
+            border-radius: 16px 16px 4px 16px;
+        }
+
+        .message.ai .bubble pre {
+            background: rgba(0,0,0,0.3);
+            padding: 0.875rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 0.7rem 0;
+            border: 1px solid rgba(255,255,255,0.06);
+            font-size: 0.84rem;
+        }
+
+        .message.ai .bubble code {
+            font-family: Consolas, monospace;
+            background: rgba(139,92,246,0.12);
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-size: 0.87em;
+            color: var(--primary-light);
+        }
+
+        .message.ai .bubble pre code { background: transparent; padding: 0; color: #e2e8f0; }
+
+        body.light-mode .message.ai .bubble pre { background: rgba(0,0,0,0.05); border-color: var(--border-light); }
+        body.light-mode .message.ai .bubble pre code { color: #1e293b; }
+
+        /* Input Area */
+        .chat-input-wrap {
+            padding: 1rem 1.5rem 1.25rem;
+            background: var(--bg-color);
+            border-top: 1px solid var(--border-light);
+            flex-shrink: 0;
+        }
+
+        .chat-input-box {
+            display: flex;
+            align-items: flex-end;
+            gap: 0.75rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 0.75rem 0.75rem 0.75rem 1.15rem;
+            transition: var(--transition);
+        }
+
+        /* Focus bo'lganda border/rang o'zgarmaydi */
+        .chat-input-box:focus-within {
+            border-color: var(--border-light);
+            box-shadow: none;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            resize: none;
+            line-height: 1.5;
+            min-height: 24px;
+            max-height: 160px;
+            overflow-y: auto;
+        }
+
+        .chat-input::placeholder { color: var(--text-subtle); }
+
+        .send-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--gradient);
+            border: none;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .send-btn:hover:not(:disabled) {
+            transform: scale(1.08);
+            box-shadow: 0 4px 15px rgba(139,92,246,0.5);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .input-hint {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-subtle);
+            margin-top: 0.6rem;
+        }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (max-width: 900px) {
+            .chat-sidebar {
+                position: fixed;
+                left: 0;
+                top: var(--nav-height);
+                height: calc(100dvh - var(--nav-height));
+                z-index: 500;
+                box-shadow: var(--shadow-lg);
+                transform: translateX(-100%);
+            }
+
+            .chat-sidebar.collapsed {
+                width: 260px;
+                min-width: 260px;
+                opacity: 1;
+            }
+
+            body.sidebar-mobile-open .chat-sidebar {
+                transform: translateX(0) !important;
+                opacity: 1 !important;
+            }
+
+            .sidebar-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.5);
+                z-index: 499;
+            }
+
+            body.sidebar-mobile-open .sidebar-overlay { display: block; }
+            
+            .welcome-suggestions { grid-template-columns: 1fr; }
+            .message { max-width: 95%; }
+            .chat-topbar { padding: 0.6rem 1rem; }
+            .chat-history { padding: 1.5rem 1rem; }
+            .chat-input-wrap { padding: 0.75rem 1rem 1rem; }
+            .chat-welcome h2 { font-size: 1.4rem; }
+        }
+
+        @media (max-width: 480px) {
+            .chat-input-box { padding: 0.6rem 0.6rem 0.6rem 1rem; gap: 0.5rem; }
+            .chat-input { font-size: 0.9rem; }
+            .send-btn { width: 34px; height: 34px; font-size: 0.9rem; }
+            .message { max-width: 100%; gap: 0.6rem; }
+            .avatar { width: 28px; height: 28px; font-size: 0.8rem; }
+            .bubble { padding: 0.75rem 1rem; font-size: 0.9rem; }
+            .chat-welcome { padding: 1rem 0.5rem; }
+            .chat-welcome h2 { font-size: 1.25rem; }
+            .topbar-btn { padding: 0.45rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="orb orb-1" style="opacity:0.1;"></div>
+    <div class="orb orb-2" style="opacity:0.08;"></div>
+
+    <!-- ============ NAVIGATION ============ -->
+    <nav id="main-nav">
+        <a href="index.html" class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-brain"></i></div>
+            NextAI
+        </a>
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Bosh sahifa</a></li>
+            <li><a href="about.html">Biz Haqimizda</a></li>
+            <li><a href="services.html">Xizmatlar</a></li>
+            <li><a href="contact.html">Bog'lanish</a></li>
+            <li><a href="chat.html" class="active"><i class="fa-solid fa-sparkles" style="color:var(--primary);margin-right:4px;"></i>AI Chat</a></li>
+            
+            <!-- Mobile Only Auth Buttons -->
+            <li class="mobile-auth" style="display:none; margin-top: 1rem; flex-direction: column; gap: 0.75rem; width: 100%; padding: 0 1.25rem;">
+                <button class="btn btn-ghost btn-login" style="width: 100%; justify-content: center;">Kirish</button>
+                <button class="btn btn-primary btn-signup" style="width: 100%; justify-content: center;">Ro'yxatdan o'tish</button>
+            </li>
+
+            <!-- Mobile Only Theme Toggle -->
+            <li class="mobile-toggle">
+                <span>Mavzu:</span>
+                <button class="theme-toggle" title="Temani o'zgartirish">
+                    <div class="toggle-icons">
+                        <i class="fa-solid fa-moon icon-moon"></i>
+                        <i class="fa-solid fa-sun icon-sun"></i>
+                    </div>
+                </button>
+            </li>
+        </ul>
+        <div class="nav-right">
+            <button class="theme-toggle" id="theme-toggle" title="Temani o'zgartirish">
+                <div class="toggle-icons">
+                    <i class="fa-solid fa-moon icon-moon"></i>
+                    <i class="fa-solid fa-sun icon-sun"></i>
+                </div>
+            </button>
+            <div class="auth-buttons" style="display:flex;gap:0.5rem;">
+                <button class="btn btn-ghost btn-login">Kirish</button>
+                <button class="btn btn-primary btn-signup">Ro'yxatdan o'tish</button>
+                <button class="btn btn-primary btn-logout" style="display:none;">Chiqish</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ CHAT APP ============ -->
+    <div class="chat-app">
+
+        <!-- ===== LEFT SIDEBAR ===== -->
+        <aside class="chat-sidebar" id="chat-sidebar">
+            <!-- Sidebar Header -->
+            <div class="sidebar-header">
+                <a href="index.html" class="sidebar-logo">
+                    <div class="logo-icon"><i class="fa-solid fa-brain"></i></div>
+                    NextAI
+                </a>
+                <button class="sidebar-toggle-btn" id="sidebar-collapse-btn" title="Yopish">
+                    <i class="fa-solid fa-sidebar"></i>
+                </button>
+            </div>
+
+            <!-- New Chat -->
+            <button class="new-chat-btn" id="new-chat-btn">
+                <i class="fa-solid fa-plus"></i>
+                Yangi suhbat
+            </button>
+
+            <!-- Search -->
+            <div class="sidebar-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-input" placeholder="Suhbatlarni qidirish...">
+            </div>
+
+            <!-- History -->
+            <div class="sidebar-history" id="sidebar-history">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Sidebar Footer (user info) -->
+            <div class="sidebar-footer" id="sidebar-footer" style="display:none;">
+                <div class="sidebar-user" id="sidebar-user-btn">
+                    <div class="sidebar-user-avatar" id="sidebar-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="sidebar-user-info">
+                        <p id="sidebar-username">Foydalanuvchi</p>
+                        <p id="sidebar-useremail">Hisob</p>
+                    </div>
+                    <i class="fa-solid fa-ellipsis" style="color:var(--text-muted);font-size:0.85rem;"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Overlay for mobile -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- ===== MAIN CHAT AREA ===== -->
+        <main class="chat-main">
+            <!-- Topbar -->
+            <div class="chat-topbar">
+                <button class="topbar-toggle" id="topbar-sidebar-toggle" title="Sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="chat-topbar-info">
+                    <div class="ai-avatar-small"><i class="fa-solid fa-robot"></i></div>
+                    <div>
+                        <h3>NextAI Yordamchisi</h3>
+                        <p><span class="online-dot"></span> Har doim tayyor</p>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <button class="topbar-btn" id="clear-btn">
+                        <i class="fa-solid fa-broom"></i> Tozalash
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div class="chat-history" id="chat-history">
+                <!-- Welcome state shown when no messages -->
+                <div class="chat-welcome" id="chat-welcome">
+                    <div class="welcome-icon">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div>
+                        <h2>NextAI bilan suhbatlashing</h2>
+                        <p>Veb sayt yaratish, dizayn g'oyalari yoki boshqa savollar bo'yicha yordam berishga tayyorman.</p>
+                    </div>
+                    <div class="welcome-suggestions" id="suggestions">
+                        <div class="suggest-card" data-text="Menga zamonaviy landing page yaratib ber">
+                            <i class="fa-solid fa-laptop-code"></i>
+                            <span>Landing page yaratib ber</span>
+                        </div>
+                        <div class="suggest-card" data-text="Portfolio sayt uchun dizayn g'oyasi ber">
+                            <i class="fa-solid fa-palette"></i>
+                            <span>Portfolio sayt dizayni</span>
+                        </div>
+                        <div class="suggest-card" data-text="E-commerce sayt uchun qanday texnologiyalar kerak?">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span>E-commerce sayt maslahat</span>
+                        </div>
+                        <div class="suggest-card" data-text="Responsive navbar yaratib ber, glassmorphism uslubida">
+                            <i class="fa-solid fa-code"></i>
+                            <span>Glassmorphism navbar kodi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input -->
+            <div class="chat-input-wrap">
+                <form id="chat-form">
+                    <div class="chat-input-box">
+                        <textarea
+                            class="chat-input"
+                            id="chat-input"
+                            placeholder="Xabar yozing yoki saytingiz haqida yozing..."
+                            rows="1"
+                            autocomplete="off"></textarea>
+                        <button type="submit" class="send-btn" id="send-btn">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+                <p class="input-hint">NexAI AI — Groq API orqali ishlaydi • <kbd>Enter</kbd> — yuborish, <kbd>Shift+Enter</kbd> — yangi qator</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+    (function() {
+        // ============================================
+        // CHAT STATE
+        // ============================================
+        let conversations = JSON.parse(localStorage.getItem('nexai_conversations') || '[]');
+        let currentConvId = null;
+        let currentMessages = [];
+
+        // ============================================
+        // SIDEBAR LOGIC
+        // ============================================
+        const sidebar         = document.getElementById('chat-sidebar');
+        const collapseBtn     = document.getElementById('sidebar-collapse-btn');
+        const topbarToggle    = document.getElementById('topbar-sidebar-toggle');
+        const sidebarOverlay  = document.getElementById('sidebar-overlay');
+        const isMobile        = () => window.innerWidth <= 768;
+
+        let sidebarOpen = true;
+
+        function openSidebar() {
+            sidebarOpen = true;
+            if (isMobile()) {
+                sidebar.classList.remove('collapsed');
+                document.body.classList.add('sidebar-mobile-open');
+            } else {
+                sidebar.classList.remove('collapsed');
+            }
+        }
+
+        function closeSidebar() {
+            sidebarOpen = false;
+            sidebar.classList.add('collapsed');
+            document.body.classList.remove('sidebar-mobile-open');
+        }
+
+        function toggleSidebar() {
+            sidebarOpen ? closeSidebar() : openSidebar();
+        }
+
+        collapseBtn.addEventListener('click', closeSidebar);
+        topbarToggle.addEventListener('click', toggleSidebar);
+        sidebarOverlay.addEventListener('click', closeSidebar);
+
+        // ============================================
+        // RENDER HISTORY
+        // ============================================
+        const historyEl    = document.getElementById('sidebar-history');
+        const searchInput  = document.getElementById('search-input');
+
+        function timeAgo(dateStr) {
+            const diff = Date.now() - new Date(dateStr).getTime();
+            const mins = Math.floor(diff / 60000);
+            if (mins < 1)    return 'Hozir';
+            if (mins < 60)   return `${mins} daqiqa oldin`;
+            const hrs = Math.floor(mins / 60);
+            if (hrs < 24)    return `${hrs} soat oldin`;
+            const days = Math.floor(hrs / 24);
+            return `${days} kun oldin`;
+        }
+
+        function renderHistory(filter = '') {
+            historyEl.innerHTML = '';
+            const filtered = conversations.filter(c =>
+                c.title.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            if (filtered.length === 0) {
+                historyEl.innerHTML = `
+                    <div style="text-align:center;padding:2rem 1rem;color:var(--text-subtle);font-size:0.85rem;">
+                        <i class="fa-solid fa-comment-slash" style="font-size:1.5rem;margin-bottom:0.75rem;display:block;"></i>
+                        ${filter ? 'Hech narsa topilmadi' : 'Hali suhbatlar yo\'q'}
+                    </div>`;
+                return;
+            }
+
+            // Group by date
+            const today    = [];
+            const yesterday = [];
+            const older    = [];
+            const now      = Date.now();
+
+            filtered.forEach(c => {
+                const age = now - new Date(c.updatedAt).getTime();
+                if (age < 86400000)       today.push(c);
+                else if (age < 172800000) yesterday.push(c);
+                else                      older.push(c);
+            });
+
+            function renderGroup(label, items) {
+                if (!items.length) return;
+                historyEl.innerHTML += `<div class="history-section-label">${label}</div>`;
+                items.forEach(conv => {
+                    const div = document.createElement('div');
+                    div.className = 'history-item' + (conv.id === currentConvId ? ' active' : '');
+                    div.dataset.id = conv.id;
+                    div.innerHTML = `
+                        <div class="hist-icon"><i class="fa-solid fa-message"></i></div>
+                        <div class="hist-text">
+                            <div class="hist-title">${escapeHTML(conv.title)}</div>
+                            <div class="hist-time">${timeAgo(conv.updatedAt)}</div>
+                        </div>
+                        <button class="hist-delete" data-id="${conv.id}" title="O'chirish">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>`;
+                    div.addEventListener('click', (e) => {
+                        if (e.target.closest('.hist-delete')) return;
+                        loadConversation(conv.id);
+                        if (isMobile()) closeSidebar();
+                    });
+                    div.querySelector('.hist-delete').addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        deleteConversation(conv.id);
+                    });
+                    historyEl.appendChild(div);
+                });
+            }
+
+            renderGroup('Bugun', today);
+            renderGroup('Kecha', yesterday);
+            renderGroup('Avvalgi', older);
+        }
+
+        searchInput.addEventListener('input', () => renderHistory(searchInput.value));
+
+        // ============================================
+        // CONVERSATION MANAGEMENT
+        // ============================================
+        function saveConversations() {
+            localStorage.setItem('nexai_conversations', JSON.stringify(conversations));
+        }
+
+        function createConversation(title) {
+            const id = 'conv_' + Date.now();
+            const conv = { id, title, messages: [], createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+            conversations.unshift(conv);
+            saveConversations();
+            renderHistory();
+            return id;
+        }
+
+        function loadConversation(id) {
+            currentConvId = id;
+            const conv = conversations.find(c => c.id === id);
+            if (!conv) return;
+            currentMessages = conv.messages;
+            renderMessages();
+            renderHistory();
+        }
+
+        function deleteConversation(id) {
+            conversations = conversations.filter(c => c.id !== id);
+            saveConversations();
+            if (currentConvId === id) {
+                currentConvId = null;
+                currentMessages = [];
+                renderMessages();
+            }
+            renderHistory();
+        }
+
+        function updateCurrentConv() {
+            if (!currentConvId) return;
+            const conv = conversations.find(c => c.id === currentConvId);
+            if (!conv) return;
+            conv.messages  = currentMessages;
+            conv.updatedAt = new Date().toISOString();
+            // Update title from first user message
+            const firstUser = currentMessages.find(m => m.role === 'user');
+            if (firstUser) conv.title = firstUser.content.slice(0, 50);
+            saveConversations();
+            renderHistory();
+        }
+
+        // ============================================
+        // RENDER MESSAGES
+        // ============================================
+        const chatHistory = document.getElementById('chat-history');
+        const welcomeEl   = document.getElementById('chat-welcome');
+
+        function renderMessages() {
+            chatHistory.innerHTML = '';
+            if (currentMessages.length === 0) {
+                chatHistory.appendChild(welcomeEl);
+                return;
+            }
+            currentMessages.forEach(msg => appendBubble(msg.role, msg.content, false));
+            scrollToBottom();
+        }
+
+        function appendBubble(role, content, animate = true) {
+            if (welcomeEl.parentElement === chatHistory) {
+                chatHistory.removeChild(welcomeEl);
+            }
+            const div = document.createElement('div');
+            div.className = `message ${role}`;
+            const isAI = role === 'ai';
+            div.innerHTML = `
+                <div class="avatar ${role}">
+                    ${isAI ? '<i class="fa-solid fa-robot"></i>' : '<i class="fa-regular fa-user"></i>'}
+                </div>
+                <div class="bubble">${isAI ? (typeof marked !== 'undefined' ? marked.parse(content) : content) : escapeHTML(content)}</div>`;
+            chatHistory.appendChild(div);
+            if (animate) scrollToBottom();
+        }
+
+        function scrollToBottom() {
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+        }
+
+        // ============================================
+        // NEW CHAT
+        // ============================================
+        document.getElementById('new-chat-btn').addEventListener('click', () => {
+            currentConvId = null;
+            currentMessages = [];
+            renderMessages();
+            renderHistory();
+            document.getElementById('chat-input').focus();
+            if (isMobile()) closeSidebar();
+        });
+
+        // ============================================
+        // CLEAR BTN
+        // ============================================
+        document.getElementById('clear-btn').addEventListener('click', () => {
+            if (currentConvId) deleteConversation(currentConvId);
+            currentConvId = null;
+            currentMessages = [];
+            renderMessages();
+        });
+
+        // ============================================
+        // SUGGESTION CARDS
+        // ============================================
+        document.querySelectorAll('.suggest-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const input = document.getElementById('chat-input');
+                input.value = card.dataset.text;
+                input.dispatchEvent(new Event('input'));
+                document.getElementById('chat-form').dispatchEvent(new Event('submit'));
+            });
+        });
+
+        // ============================================
+        // TEXTAREA AUTO-RESIZE
+        // ============================================
+        const chatInput = document.getElementById('chat-input');
+        chatInput.addEventListener('input', () => {
+            chatInput.style.height = 'auto';
+            chatInput.style.height = Math.min(chatInput.scrollHeight, 160) + 'px';
+        });
+
+        // Enter = send, Shift+Enter = newline
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                document.getElementById('chat-form').dispatchEvent(new Event('submit'));
+            }
+        });
+
+        // ============================================
+        // SEND MESSAGE
+        // ============================================
+        const sendBtn = document.getElementById('send-btn');
+
+        document.getElementById('chat-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            // Create conversation if new
+            if (!currentConvId) {
+                currentConvId = createConversation(text.slice(0, 50));
+            }
+
+            // Add user message
+            currentMessages.push({ role: 'user', content: text });
+            appendBubble('user', text);
+            chatInput.value = '';
+            chatInput.style.height = 'auto';
+            sendBtn.disabled = true;
+
+            // Loading indicator
+            const loadId = 'load_' + Date.now();
+            const loadDiv = document.createElement('div');
+            loadDiv.className = 'message ai';
+            loadDiv.id = loadId;
+            loadDiv.innerHTML = `
+                <div class="avatar ai"><i class="fa-solid fa-robot"></i></div>
+                <div class="bubble" style="display:flex;align-items:center;gap:0.6rem;">
+                    <span class="typing-dots"><span></span><span></span><span></span></span>
+                    <span style="color:var(--text-muted);font-size:0.88rem;">Javob tayyorlanmoqda...</span>
+                </div>`;
+            chatHistory.appendChild(loadDiv);
+            scrollToBottom();
+
+            try {
+                const res  = await fetch('http://localhost:5000/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text })
+                });
+                const data = await res.json();
+                document.getElementById(loadId)?.remove();
+
+                const aiContent = data.error ? `⚠️ Xatolik: ${data.error}` : data.response;
+                currentMessages.push({ role: 'ai', content: aiContent });
+                appendBubble('ai', aiContent);
+                updateCurrentConv();
+            } catch (err) {
+                document.getElementById(loadId)?.remove();
+                const errMsg = '⚠️ Server bilan ulanishda xatolik.\n\nBackend server (TypeScript) ishlaydimi?';
+                currentMessages.push({ role: 'ai', content: errMsg });
+                appendBubble('ai', errMsg);
+                updateCurrentConv();
+            }
+
+            sendBtn.disabled = false;
+            chatInput.focus();
+        });
+
+        // ============================================
+        // SIDEBAR USER INFO (synced with auth)
+        // ============================================
+        function syncSidebarUser() {
+            const email = localStorage.getItem('nexai_current_user');
+            const users = JSON.parse(localStorage.getItem('nexai_users') || '{}');
+            const user  = email ? users[email] : null;
+            const footer = document.getElementById('sidebar-footer');
+            if (user) {
+                footer.style.display = 'block';
+                document.getElementById('sidebar-username').textContent = user.name;
+                document.getElementById('sidebar-useremail').textContent = user.email;
+                const avatarEl = document.getElementById('sidebar-avatar');
+                if (user.avatar) {
+                    avatarEl.innerHTML = `<img src="${user.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+                } else {
+                    const initials = user.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+                    avatarEl.innerHTML = `<span style="font-weight:700;font-size:0.78rem;">${initials}</span>`;
+                }
+            } else {
+                footer.style.display = 'none';
+            }
+        }
+
+        // Watch for auth changes
+        window.addEventListener('storage', syncSidebarUser);
+        setTimeout(syncSidebarUser, 500); // wait for script.js to run
+
+        // ============================================
+        // TYPING DOTS CSS (injected)
+        // ============================================
+        const style = document.createElement('style');
+        style.textContent = `
+            .typing-dots { display:flex; gap:4px; align-items:center; }
+            .typing-dots span {
+                width:7px; height:7px; border-radius:50%;
+                background:var(--primary); opacity:0.4;
+                animation: dotBounce 1.2s infinite;
+            }
+            .typing-dots span:nth-child(2) { animation-delay:0.2s; }
+            .typing-dots span:nth-child(3) { animation-delay:0.4s; }
+            @keyframes dotBounce {
+                0%,80%,100% { opacity:0.4; transform:scale(1); }
+                40%         { opacity:1;   transform:scale(1.3); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ============================================
+        // UTILS
+        // ============================================
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g,'&amp;')
+                .replace(/</g,'&lt;')
+                .replace(/>/g,'&gt;')
+                .replace(/"/g,'&quot;');
+        }
+
+        // ============================================
+        // INIT
+        // ============================================
+        renderHistory();
+        renderMessages();
+
+    })();
+    </script>
+</body>
+</html>
